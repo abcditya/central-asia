@@ -84,19 +84,16 @@ const TimelineSection = () => {
         <div 
           className="relative p-12 rounded-2xl border-2 border-primary/20"
           style={{
-            backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url(${timelineBg})`,
+            backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url(${timelineBg})`,
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
         >
-          {/* Animated dots moving along the line */}
-          <div className="absolute top-1/2 left-12 right-12 h-0.5 overflow-hidden">
-            <div className="animate-[slide-in-right_3s_linear_infinite] w-4 h-4 rounded-full bg-primary/60 absolute -translate-y-1/2" />
-            <div className="animate-[slide-in-right_3s_linear_infinite_1s] w-4 h-4 rounded-full bg-primary/40 absolute -translate-y-1/2" />
-          </div>
+          {/* Horizontal connecting line */}
+          <div className="absolute top-1/2 left-12 right-12 h-1 bg-primary/30 -translate-y-1/2" />
 
           {/* Timeline events - horizontal scroll */}
-          <div className="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide px-2">
+          <div className="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide px-2 relative">
             {timelineEvents.map((event, index) => (
               <div
                 key={index}
@@ -105,7 +102,7 @@ const TimelineSection = () => {
               >
                 <div className="flex flex-col items-center">
                   {/* Timeline dot */}
-                  <div className="w-6 h-6 rounded-full bg-primary ring-4 ring-card mb-4 z-10" />
+                  <div className="w-8 h-8 rounded-full bg-primary ring-4 ring-primary/20 mb-4 z-10 shadow-lg" />
                   
                   {/* Content card */}
                   <div className="bg-card p-6 rounded-lg shadow-lg border border-border hover:shadow-xl transition-shadow w-full">
