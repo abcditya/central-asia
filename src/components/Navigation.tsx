@@ -1,0 +1,89 @@
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+const Navigation = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const navLinks = [
+    { name: "Beranda", href: "#beranda" },
+    { name: "Sejarah", href: "#sejarah" },
+    { name: "Negara", href: "#negara" },
+    { name: "Tokoh", href: "#tokoh" },
+    { name: "Budaya", href: "#budaya" },
+  ];
+
+  return (
+    <>
+      {/* Header with title - always visible */}
+      <div className="bg-background border-b border-border py-6">
+        <div className="container mx-auto px-4 text-center">
+          <h1 className="text-3xl md:text-4xl font-cinzel">
+            <span className="text-foreground">Rihlah</span> <span className="text-primary font-bold">Islam</span>
+          </h1>
+          <p className="text-sm text-muted-foreground mt-2">
+            MENELUSURI JEJAK PENYEBARAN ISLAM DI ASIA TENGAH
+          </p>
+        </div>
+      </div>
+
+      {/* Sticky Navigation */}
+      <nav className="bg-black border-b border-border sticky top-0 z-50">
+        <div className="w-full px-4">
+          <div className="flex items-center justify-between h-16">
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex space-x-1 mx-auto">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className="px-4 py-2 text-sm font-medium text-white hover:text-primary transition-all [&.active]:font-bold"
+                  onClick={(e) => {
+                    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                    e.currentTarget.classList.add('active');
+                  }}
+                >
+                  {link.name}
+                </a>
+              ))}
+            </div>
+
+            {/* Mobile menu button */}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="md:hidden ml-auto"
+              onClick={() => setIsOpen(!isOpen)}
+            >
+              {isOpen ? <X /> : <Menu />}
+            </Button>
+          </div>
+
+          {/* Mobile Navigation */}
+          {isOpen && (
+            <div className="md:hidden pb-4 animate-fade-in">
+              <div className="flex flex-col space-y-2">
+                {navLinks.map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    className="px-4 py-2 text-sm font-medium text-white hover:text-primary transition-all [&.active]:font-bold"
+                    onClick={(e) => {
+                      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                      e.currentTarget.classList.add('active');
+                      setIsOpen(false);
+                    }}
+                  >
+                    {link.name}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </nav>
+    </>
+  );
+};
+
+export default Navigation;
