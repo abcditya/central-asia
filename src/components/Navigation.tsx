@@ -18,17 +18,18 @@ const Navigation = () => {
       {/* Header with title - always visible */}
       <div className="bg-background border-b border-border py-6">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-cinzel">
-            <span className="text-foreground">Rihlah</span> <span className="text-primary font-bold">Islam</span>
+          <h1 className="text-3xl md:text-4xl tracking-wide">
+            <span className="text-foreground font-normal">RIHLAH</span>
+            <span className="text-foreground font-bold">ISLAM</span>
           </h1>
-          <p className="text-sm text-muted-foreground mt-2">
-            MENELUSURI JEJAK PENYEBARAN ISLAM DI ASIA TENGAH
+          <p className="text-xs tracking-wider text-muted-foreground mt-2 uppercase">
+            Menelusuri jejak penyebaran islam di Asia Tengah
           </p>
         </div>
       </div>
 
       {/* Sticky Navigation */}
-      <nav className="bg-black border-b border-border sticky top-0 z-50">
+      <nav className="bg-background border-b border-border sticky top-0 z-50">
         <div className="w-full px-4">
           <div className="flex items-center justify-between h-16">
             {/* Desktop Navigation */}
@@ -37,7 +38,7 @@ const Navigation = () => {
                 <a
                   key={link.name}
                   href={link.href}
-                  className="px-4 py-2 text-sm font-medium text-white hover:text-primary transition-all [&.active]:font-bold"
+                  className="px-4 py-2 text-sm font-medium text-foreground hover:text-primary transition-all [&.active]:font-bold"
                   onClick={(e) => {
                     document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
                     e.currentTarget.classList.add('active');
@@ -67,7 +68,7 @@ const Navigation = () => {
                   <a
                     key={link.name}
                     href={link.href}
-                    className="px-4 py-2 text-sm font-medium text-white hover:text-primary transition-all [&.active]:font-bold"
+                    className="px-4 py-2 text-sm font-medium text-foreground hover:text-primary transition-all [&.active]:font-bold"
                     onClick={(e) => {
                       document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
                       e.currentTarget.classList.add('active');

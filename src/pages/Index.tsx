@@ -7,6 +7,7 @@ import ScholarCarousel from "@/components/ScholarCarousel";
 import CulturalInfluence from "@/components/CulturalInfluence";
 import ConclusionSection from "@/components/ConclusionSection";
 import Footer from "@/components/Footer";
+import ScrollToTop from "@/components/ScrollToTop";
 
 const Index = () => {
   return (
@@ -20,6 +21,7 @@ const Index = () => {
       <CulturalInfluence />
       <ConclusionSection />
       <Footer />
+      <ScrollToTop />
     </div>
   );
 };
