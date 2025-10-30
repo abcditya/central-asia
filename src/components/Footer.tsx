@@ -60,11 +60,11 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-border mt-8 pt-6 text-center animate-fade-in" style={{ animationDelay: '0.3s' }}>
-          <p className="text-xs text-muted-foreground">
+        <div className="border-t border-border mt-8 pt-6 text-center bg-muted/50 -mx-4 px-4 -mb-12 pb-12 animate-fade-in" style={{ animationDelay: '0.3s' }}>
+          <p className="text-xs text-foreground/60">
             Tugas Pendidikan Agama Islam dan Budi Pekerti
           </p>
-          <p className="text-xs text-muted-foreground mt-1">
+          <p className="text-xs text-foreground/60 mt-1">
             © 2024 Rihlah Islam. All rights reserved.
           </p>
         </div>

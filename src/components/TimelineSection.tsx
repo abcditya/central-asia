@@ -46,7 +46,10 @@ const TimelineSection = () => {
         
         {/* Intro Content */}
         <div className="max-w-6xl mx-auto mb-16 grid md:grid-cols-2 gap-8 items-center animate-fade-in">
-          <div className="space-y-4">
+          <div className="relative h-[400px] rounded-xl overflow-hidden shadow-2xl animate-scale-in order-2 md:order-1">
+            <img src={scholarImage} alt="Ulama di Asia Tengah" className="w-full h-full object-cover" />
+          </div>
+          <div className="space-y-4 order-1 md:order-2">
             <h3 className="text-2xl font-bold mb-4">Dari Jalur Sutra hingga Pusat Peradaban</h3>
             <p className="text-muted-foreground">
               Islam mulai masuk ke Asia Tengah pada tahun 651 M melalui ekspedisi Abdullah ibn Umayyah. Penaklukan kota-kota besar seperti Bukhara, Samarkand, dan Ferghana menjadikan wilayah ini pusat penyebaran Islam.
@@ -56,9 +59,6 @@ const TimelineSection = () => {
             </p>
             <p className="text-muted-foreground">Meski sempat hancur akibat invasi Mongol dan mengalami penindasan di era Soviet, Islam tetap bertahan dan akhirnya bangkit kembali setelah kemerdekaan negara-negara Asia Tengah pada tahun 1991. Kini, Islam menjadi bagian penting dari identitas dan kebudayaan masyarakat di kawasan tersebut.</p>
           </div>
-          <div className="relative h-[400px] rounded-xl overflow-hidden shadow-2xl animate-scale-in">
-            <img src={scholarImage} alt="Ulama di Asia Tengah" className="w-full h-full object-cover" />
-          </div>
         </div>
 
         {/* Horizontal Timeline */}
@@ -67,20 +67,23 @@ const TimelineSection = () => {
         backgroundSize: "cover",
         backgroundPosition: "center"
       }}>
-          {/* Horizontal connecting line */}
-          <div className="absolute top-1/2 left-12 right-12 h-1 bg-primary/30 -translate-y-1/2" />
+          {/* Horizontal connecting line with animation */}
+          <div className="absolute top-1/2 left-12 right-12 h-1 bg-primary/20 -translate-y-1/2" />
+          <div className="absolute top-1/2 left-12 h-1 bg-primary -translate-y-1/2 animate-timeline-line" style={{ right: '3rem' }} />
 
           {/* Timeline events - horizontal scroll */}
-          <div className="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide px-2 relative">
-            {timelineEvents.map((event, index) => <div key={index} className="flex-shrink-0 w-[280px] md:w-[320px] snap-center animate-scale-in" style={{
-            animationDelay: `${index * 0.1}s`
+          <div className="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide px-2 relative timeline-scroll-container">
+            {timelineEvents.map((event, index) => <div key={index} className="flex-shrink-0 w-[280px] md:w-[320px] snap-center timeline-item opacity-0" style={{
+            animationDelay: `${index * 0.15}s`
           }}>
                 <div className="flex flex-col items-center">
-                  {/* Timeline dot */}
-                  <div className="w-8 h-8 rounded-full bg-primary ring-4 ring-primary/20 mb-4 z-10 shadow-lg" />
+                  {/* Timeline dot with stagger animation */}
+                  <div className="w-8 h-8 rounded-full bg-primary ring-4 ring-primary/20 mb-4 z-10 shadow-lg timeline-dot" style={{
+                    animationDelay: `${index * 0.15}s`
+                  }} />
                   
                   {/* Content card */}
-                  <div className="bg-card p-6 rounded-lg shadow-lg border border-border hover:shadow-xl transition-shadow w-full">
+                  <div className="bg-card p-6 rounded-lg shadow-lg border border-border hover:shadow-xl transition-all duration-300 hover:scale-105 w-full">
                     <div className="text-primary font-bold text-lg mb-2 text-center font-cinzel">{event.year}</div>
                     <h3 className="text-lg font-bold mb-2 text-center font-cinzel">{event.title}</h3>
                     <p className="text-muted-foreground text-sm text-center">{event.description}</p>
@@ -92,6 +95,47 @@ const TimelineSection = () => {
       </div>
 
       <style>{`
+        @keyframes timeline-line {
+          from {
+            width: 0;
+          }
+          to {
+            width: calc(100% - 6rem);
+          }
+        }
+        
+        @keyframes timeline-fade-up {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        @keyframes dot-pulse {
+          0%, 100% {
+            transform: scale(1);
+          }
+          50% {
+            transform: scale(1.1);
+          }
+        }
+        
+        .animate-timeline-line {
+          animation: timeline-line 2s ease-out forwards;
+        }
+        
+        .timeline-item {
+          animation: timeline-fade-up 0.6s ease-out forwards;
+        }
+        
+        .timeline-dot {
+          animation: timeline-fade-up 0.6s ease-out forwards, dot-pulse 2s ease-in-out infinite;
+        }
+        
         .scrollbar-hide::-webkit-scrollbar {
           display: none;
         }

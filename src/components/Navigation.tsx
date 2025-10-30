@@ -40,8 +40,13 @@ const Navigation = () => {
                   href={link.href}
                   className="px-4 py-2 text-sm font-medium text-foreground hover:text-primary transition-all [&.active]:font-bold"
                   onClick={(e) => {
+                    e.preventDefault();
                     document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
                     e.currentTarget.classList.add('active');
+                    const target = document.querySelector(link.href);
+                    if (target) {
+                      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
                   }}
                 >
                   {link.name}
@@ -70,9 +75,14 @@ const Navigation = () => {
                     href={link.href}
                     className="px-4 py-2 text-sm font-medium text-foreground hover:text-primary transition-all [&.active]:font-bold"
                     onClick={(e) => {
+                      e.preventDefault();
                       document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
                       e.currentTarget.classList.add('active');
                       setIsOpen(false);
+                      const target = document.querySelector(link.href);
+                      if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }
                     }}
                   >
                     {link.name}
