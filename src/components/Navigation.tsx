@@ -16,7 +16,7 @@ const Navigation = () => {
   return (
     <>
       {/* Header with title - always visible */}
-      <div className="bg-background border-b border-border py-6">
+      <div className="bg-gradient-to-b from-muted to-background border-b border-border py-8">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-3xl md:text-4xl tracking-wide">
             <span className="text-foreground font-normal">RIHLAH</span>
@@ -29,7 +29,7 @@ const Navigation = () => {
       </div>
 
       {/* Sticky Navigation */}
-      <nav className="bg-background border-b border-border sticky top-0 z-50">
+      <nav className="bg-muted/50 backdrop-blur-md border-b border-border sticky top-0 z-50">
         <div className="w-full px-4">
           <div className="flex items-center justify-between h-16">
             {/* Desktop Navigation */}

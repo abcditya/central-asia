@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { Card } from "@/components/ui/card";
+import scholarBg from "@/assets/scholar-clouds.jpg";
 
 const StatisticsSection = () => {
   const [hasAnimated, setHasAnimated] = useState(false);
@@ -28,16 +30,26 @@ const StatisticsSection = () => {
   }, [hasAnimated]);
 
   return (
-    <section ref={sectionRef} className="py-16 bg-background">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+    <section ref={sectionRef} className="py-20 relative overflow-hidden">
+      {/* Background Image with Overlay */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src={scholarBg}
+          alt="Background"
+          className="w-full h-full object-cover opacity-20"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/95 to-background" />
+      </div>
+
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {stats.map((stat, index) => (
             <StatCounter
               key={index}
               target={stat.number}
               label={stat.label}
               suffix={stat.suffix}
-              delay={index * 0.1}
+              delay={index * 0.15}
               shouldAnimate={hasAnimated}
             />
           ))}
@@ -61,7 +73,7 @@ const StatCounter = ({ target, label, suffix = "", delay, shouldAnimate }: StatC
   useEffect(() => {
     if (!shouldAnimate) return;
 
-    const duration = 2000; // 2 seconds
+    const duration = 2000;
     const startTime = Date.now() + delay * 1000;
     const timer = setInterval(() => {
       const now = Date.now();
@@ -71,29 +83,30 @@ const StatCounter = ({ target, label, suffix = "", delay, shouldAnimate }: StatC
 
       if (elapsed < duration) {
         const progress = elapsed / duration;
-        // Ease out cubic function for smooth deceleration
         const easeOut = 1 - Math.pow(1 - progress, 3);
         setCount(Math.floor(easeOut * target));
       } else {
         setCount(target);
         clearInterval(timer);
       }
-    }, 16); // ~60fps
+    }, 16);
 
     return () => clearInterval(timer);
   }, [target, delay, shouldAnimate]);
 
   return (
-    <div
-      className="text-center animate-slide-up"
+    <Card
+      className="text-center p-8 backdrop-blur-sm bg-card/80 border-2 transition-all duration-500 hover:scale-105 hover:shadow-2xl animate-slide-up"
       style={{ animationDelay: `${delay}s` }}
     >
-      <div className="text-5xl md:text-6xl font-bold text-primary mb-2">
+      <div className="text-6xl md:text-7xl font-bold text-foreground mb-3 font-cinzel">
         {count}
         {suffix}
       </div>
-      <div className="text-lg font-semibold text-muted-foreground">{label}</div>
-    </div>
+      <div className="text-lg font-semibold text-muted-foreground uppercase tracking-wide">
+        {label}
+      </div>
+    </Card>
   );
 };
 
